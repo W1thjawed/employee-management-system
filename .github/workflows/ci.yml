@@ -21,5 +21,8 @@ jobs:
           distribution: "temurin"
           cache: maven
 
-           - name: Build Docker image
+      - name: Build application
+        run: ./mvnw clean package -DskipTests
+
+      - name: Build Docker image
         run: docker build -t ems-app:latest .
