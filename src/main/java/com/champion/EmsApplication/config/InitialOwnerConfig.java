@@ -21,9 +21,8 @@ public class InitialOwnerConfig {
 
         return args -> {
 
-            boolean ownerExists = userRepository.findAll()
-                    .stream()
-                    .anyMatch(user -> "OWNER".equals(user.getRole()));
+            boolean ownerExists =
+                    userRepository.existsByRole("OWNER");
 
             if (ownerExists) {
                 return;
