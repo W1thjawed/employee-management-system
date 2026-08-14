@@ -77,7 +77,7 @@ public class SecurityConfig {
 
 
                         .requestMatchers("/api/users/**")
-                        .hasRole("ADMIN")
+                        .hasAnyRole("ADMIN", "OWNER")
 
 
                         // ATTENDANCE MANAGEMENT
@@ -85,26 +85,26 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/attendance/**")
-                        .hasAnyRole("USER", "HR", "ADMIN")
+                        .hasAnyRole("USER", "HR", "ADMIN","OWNER")
 
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/attendance/**")
-                        .hasAnyRole("HR", "ADMIN")
+                        .hasAnyRole("HR", "ADMIN", "OWNER")
 
                         .requestMatchers(
                                 HttpMethod.PUT,
                                 "/api/attendance/**")
-                        .hasAnyRole("HR", "ADMIN")
+                        .hasAnyRole("HR", "ADMIN", "OWNER")
 
                         .requestMatchers(
                                 HttpMethod.DELETE,
                                 "/api/attendance/**")
-                        .hasRole("ADMIN")
+                        .hasAnyRole("ADMIN", "OWNER")
 
                         // Department
                         .requestMatchers("/api/departments/**")
-                        .hasAnyRole("HR", "ADMIN")
+                        .hasAnyRole("HR", "ADMIN", "OWNER")
 
 
                         // LEAVE MANAGEMENT
@@ -117,12 +117,12 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/leaves/**")
-                        .hasAnyRole("USER", "HR", "ADMIN")
+                        .hasAnyRole("USER", "HR", "ADMIN","OWNER")
 
                         .requestMatchers(
                                 HttpMethod.PUT,
                                 "/api/leaves/**")
-                        .hasAnyRole("HR", "ADMIN")
+                        .hasAnyRole("HR", "ADMIN", "OWNER")
 
 
                         // SALARY MANAGEMENT
@@ -131,19 +131,19 @@ public class SecurityConfig {
                                 HttpMethod.GET,
                                 "/api/salaries/**"
                         )
-                        .hasAnyRole("USER", "HR", "ADMIN")
+                        .hasAnyRole("USER", "HR", "ADMIN","OWNER")
 
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/salaries/**"
                         )
-                        .hasAnyRole("HR", "ADMIN")
+                        .hasAnyRole("HR", "ADMIN", "OWNER")
 
                         .requestMatchers(
                                 HttpMethod.PUT,
                                 "/api/salaries/**"
                         )
-                        .hasAnyRole("HR", "ADMIN")
+                        .hasAnyRole("HR", "ADMIN", "OWNER")
 
 
                         // EMPLOYEE MANAGEMENT
@@ -152,22 +152,22 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/employees/**")
-                        .hasAnyRole("USER", "HR", "ADMIN")
+                        .hasAnyRole("USER", "HR", "ADMIN","OWNER")
 
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/employees/**")
-                        .hasAnyRole("HR", "ADMIN")
+                        .hasAnyRole("HR", "ADMIN", "OWNER")
 
                         .requestMatchers(
                                 HttpMethod.PUT,
                                 "/api/employees/**")
-                        .hasAnyRole("HR", "ADMIN")
+                        .hasAnyRole("HR", "ADMIN", "OWNER")
 
                         .requestMatchers(
                                 HttpMethod.DELETE,
                                 "/api/employees/**")
-                        .hasRole("ADMIN")
+                        .hasAnyRole("ADMIN", "OWNER")
 
                         // Everything else
 

@@ -89,6 +89,15 @@ public class UserServiceImpl implements UserService {
                                                 + id
                                 ));
 
+        if (!role.equals("USER")
+                && !role.equals("HR")
+                && !role.equals("ADMIN")) {
+
+            throw new IllegalArgumentException(
+                    "Invalid role"
+            );
+        }
+
         user.setRole(role);
 
         User updatedUser =
